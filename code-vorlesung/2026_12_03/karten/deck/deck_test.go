@@ -2,9 +2,8 @@ package deck
 
 import "fmt"
 
-func ExampleNew() {
+func ExampleNew32() {
 	d := New32()
-
 	fmt.Println(len(d.Cards))
 
 	c1 := d.Cards[0]
@@ -25,11 +24,26 @@ func ExampleNew() {
 	// 7 ♣
 }
 
-func ExampleShuffle() {
-	d := New32()
-	d.Shuffle()
-	fmt.Println(d.Cards[:3])
+func ExampleDeck_Shuffle() {
+	d1 := New32()
+
+	d1.Shuffle()
+
+	// Anmerkung: Ein einfacher Smoke-Test wäre, jetzt einfach
+	// Karten ausgeben zu lassen und manuell zu prüfen, ob da
+	// gemischt wurde. Z.B.:
+
+	// 	fmt.Println(d1.Cards[:3])
+
+	// Für einen etwas sichereren Test prüfen wir zumindest,
+	// ob die Anzahl der Karten noch stimmt:
+
+	fmt.Println(len(d1.Cards))
+
+	// Anschließend könnte man z.B. 10000 mal mischen und die
+	// Verteilung analysieren, um genauer zu sehen,
+	// ob Shuffle "gut genug" ist.
 
 	// Output:
-
+	// 32
 }
