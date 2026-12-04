@@ -12,5 +12,24 @@ package aufgabe6
 // Elemente, die schon in list mehrfach vorkommen, sollen wie sie sind
 // ins Ergebnis übertragen werden.
 func DuplicateSinglets(list []int) []int {
-	return []int{}
+	out := []int{}
+
+	for _, num := range list {
+		out = append(out, num)
+		if Count(list, num) == 1 {
+			out = append(out, num)
+		}
+	}
+
+	return out
+}
+
+func Count(list []int, x int) int {
+	count := 0
+	for _, num := range list {
+		if num == x {
+			count += 1
+		}
+	}
+	return count
 }

@@ -1,5 +1,7 @@
 package aufgabe2
 
+import "slices"
+
 /*
 AUFGABENSTELLUNG: Vervollständigen Sie die hier definierte Funktion.
 MAX. PUNKTE: 10
@@ -11,5 +13,12 @@ MAX. PUNKTE: 10
 // Falls die Liste first oder last nicht enthält, oder falls last vor first vorkommt,
 // soll die leere Liste geliefert werden.
 func ExcludeStringsBetween(list []string, first, last string) []string {
+	firstIndex := slices.Index(list, first)
+	lastIndex := slices.Index(list, last)
+
+	if firstIndex < lastIndex {
+		return append(list[:firstIndex], list[lastIndex+1:]...)
+	}
+
 	return []string{}
 }
