@@ -10,7 +10,19 @@ package aufgabe5
 // Sind beide Daten gleich, soll false geliefert werden.
 func (d Date) Before(other Date) bool {
 	result := false
-	// TODO
+
+	if d.Year < other.Year {
+		return true
+	} else if d.Year == other.Year {
+		if d.Month < other.Month {
+			return true
+		} else if d.Month == other.Month {
+			if d.Day < other.Day {
+				return true
+			}
+		}
+	}
+
 	return result
 }
 

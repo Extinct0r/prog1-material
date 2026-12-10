@@ -1,5 +1,7 @@
 package aufgabe2
 
+import "strings"
+
 /* AUFGABENSTELLUNG: Vervollständigen Sie die unten stehende Funktion.
  * ERREICHBARE PUNKTE: 10
  * BEWERTUNG:
@@ -11,6 +13,10 @@ package aufgabe2
 // Alle anderen Zeichen sollen unverändert bleiben.
 func CollapseRepeats(s string) string {
 	result := ""
-	// TODO
+	for i, c := range s {
+		if !strings.HasPrefix(s[i+1:], string(c)) {
+			result += string(c)
+		}
+	}
 	return result
 }

@@ -1,0 +1,24 @@
+n = 0
+r = 0
+
+n = 1
+r = 1
+
+n = 2
+r = 2
+
+n=20
+    r = 0
+    n = 2
+    r = 2
+    n = 0
+r = 2
+
+n= 12
+    r = 2
+    n = 1
+    r = 21
+    n= 0
+r = 21
+
+Foo gibt eine Zahl in umgekehrter Ziffernreihenfolge aus, ohne führende Null nach Umstellung (34 -> 43; 20 -> 2)

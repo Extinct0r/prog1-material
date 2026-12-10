@@ -13,6 +13,31 @@ package aufgabe4
 // in der ursprünglichen Reihenfolge am Ende angehängt werden.
 func Interleave(l1, l2 []int) []int {
 	result := []int{}
-	// TODO
+	lastIndex := 0
+
+	if len(l1) == 0 {
+		return l2
+	}
+	if len(l2) == 0 {
+		return l1
+	}
+
+	for i, n := range l1 {
+		if i < len(l2) {
+			result = append(result, n)
+			result = append(result, l2[i])
+			lastIndex = i
+		} else {
+			break
+		}
+	}
+
+	if lastIndex+1 < len(l1) {
+		result = append(result, l1[lastIndex+1:]...)
+	}
+	if lastIndex+1 < len(l2) {
+		result = append(result, l2[lastIndex+1:]...)
+	}
+
 	return result
 }

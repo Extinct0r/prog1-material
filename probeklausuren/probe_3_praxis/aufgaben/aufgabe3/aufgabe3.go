@@ -12,6 +12,18 @@ package aufgabe3
 // Der leere String gilt ebenfalls als Palindrom.
 func CountPalindromes(list []string) int {
 	result := 0
-	// TODO
+	for _, s := range list {
+		if isPalindrome(s) {
+			result++
+		}
+	}
 	return result
+}
+
+func isPalindrome(text string) bool {
+	reversedText := ""
+	for i := len(text) - 1; i >= 0; i-- {
+		reversedText += string(text[i])
+	}
+	return reversedText == text
 }
